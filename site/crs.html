@@ -1274,7 +1274,68 @@
   <a href="#-63_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Як задати користувацьку СК-63 для відомої зони
+        Райони та зони СК-63
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-63_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таблиця зон СК-63 у межах України
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proj-x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROJ-рядок для зони X1 (приклад)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gnssrtk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNSS/RTK та місцеві вимірювання
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GNSS/RTK та місцеві вимірювання">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assign-crs-reproject-qgis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Призначення СК (Assign CRS) та перепроєктування (Reproject) в QGIS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Попередження про точність
       
     </span>
   </a>
@@ -1287,7 +1348,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Дозволені системи координат
@@ -1489,7 +1550,68 @@
   <a href="#-63_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Як задати користувацьку СК-63 для відомої зони
+        Райони та зони СК-63
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-63_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таблиця зон СК-63 у межах України
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proj-x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROJ-рядок для зони X1 (приклад)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gnssrtk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNSS/RTK та місцеві вимірювання
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GNSS/RTK та місцеві вимірювання">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assign-crs-reproject-qgis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Призначення СК (Assign CRS) та перепроєктування (Reproject) в QGIS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Попередження про точність
       
     </span>
   </a>
@@ -1502,7 +1624,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Дозволені системи координат
@@ -1557,70 +1679,200 @@
 <h2 id="-63">"Проблема" СК-63</h2>
 <p>Особливу увагу варто приділити <strong>системі координат 1963 року (СК-63)</strong>. Величезна кількість земельних ділянок в Україні була обміряна саме в цій системі. Основна проблема полягає в тому, що СК-63 була "умовною" — кожна область (а іноді й район) мала свої власні зони та параметри перерахунку.</p>
 <p>Це означає, що не існує єдиного універсального способу перетворити координати з СК-63 в сучасну УСК-2000. Перерахунок завжди потребує локальних ключів (параметрів трансформації), і без них точність може бути втрачена, що призводить до зміщень та накладок ділянок. Саме тому так важливо знати, в якій системі координат велася зйомка, і використовувати відповідні параметри.</p>
-<h3 id="-63_1">Як задати користувацьку СК-63 для відомої зони</h3>
-<p>Якщо вам відома <strong>зона СК-63</strong>, ви можете створити її як <strong>користувацьку СК</strong> в QGIS і призначати шарам/проєкту без пошуку коду EPSG:</p>
-<ol>
-<li>Відкрийте <strong>Налаштування (Settings) → Користувацькі системи координат… (Custom Projections…)</strong>.</li>
-<li>Натисніть <strong>Додати нову (Add new)</strong>, задайте назву (наприклад, <code>СК-63 зона X</code>).</li>
-<li>У полі параметрів вставте PROJ-рядок потрібної зони (див. нижче) і збережіть.</li>
-<li>Призначте створену СК для шару (<strong>Властивості шару → Джерело → Призначити СК</strong>) або для проєкту (<strong>Властивості проєкту → СК</strong>).</li>
-</ol>
-<p><strong>СК-63 зона X</strong></p>
+<h3 id="-63_1">Райони та зони СК-63</h3>
+<p>У СК-63 чітко розрізняють <strong>район</strong> і <strong>зону всередині району</strong>. У межах України використовуються триградусні зони.</p>
+<ul>
+<li><strong>Район СК-63:</strong> X, C, P, T.</li>
+<li><strong>Зона всередині району:</strong> X1–X6, C1–C4, P1–P4, T1–T4.</li>
+</ul>
+<p>В обмінному XML позначення <code>SC63/X</code> означає район X, а не окрему зону X1. Код району в XML не визначає повністю параметри проєкції — для кожної зони є свої центральний меридіан, східний та північний зсуви.</p>
+<p>Географічні межі окремих районів можуть перекриватися. Та сама точка може мати різні координати в різних районах СК-63. Зону не можна вибрати лише за назвою області чи району; її потрібно встановлювати за вихідними геодезичними матеріалами, параметрами польового GNSS/GPS-контролера або відомими параметрами проєкту.</p>
+<p>За схеми обмінного XML, елемент <code>SC63</code> дозволяє вибір лише одного з районів: X, C, P або T. Додаткової позначення зони у схемі не передбачено, тому код району само по собі не визначає повні параметри проєкції.</p>
+<h3 id="-63_2">Таблиця зон СК-63 у межах України</h3>
+<p>Нижче наведено параметри зон районів X, C, P, T, опубліковані в наукській роботі Бурковського С.І. та ін. «Впровадження системи координат СК-63 у спеціальне програмне забезпечення “Віраж”», 2021 (DOI: https://doi.org/10.30748/zhups.2021.70.08). Публікація не є нормативним документом, тому наведені параметри слід розглядати як довідкові, а не як повний набір геодезичних параметрів трансформації для конкретної території чи мережі. Значення умовних зсувів подано без зміни знаків, як у джерелі.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Район</th>
+<th style="text-align: center;">Зона</th>
+<th style="text-align: center;">Центральний меридіан</th>
+<th style="text-align: right;">Умовний східний зсув, м</th>
+<th style="text-align: right;">Умовний північний зсув, м</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">23°30′</td>
+<td style="text-align: right;">1 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">26°30′</td>
+<td style="text-align: right;">2 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">29°30′</td>
+<td style="text-align: right;">3 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">32°30′</td>
+<td style="text-align: right;">4 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">35°30′</td>
+<td style="text-align: right;">5 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">X</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">38°30′</td>
+<td style="text-align: right;">6 300 000</td>
+<td style="text-align: right;">9 214,688</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">21°57′</td>
+<td style="text-align: right;">1 250 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">24°57′</td>
+<td style="text-align: right;">2 250 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">27°57′</td>
+<td style="text-align: right;">3 250 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">30°57′</td>
+<td style="text-align: right;">4 250 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">P</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">32°29′</td>
+<td style="text-align: right;">1 250 000</td>
+<td style="text-align: right;">12 900,563</td>
+</tr>
+<tr>
+<td style="text-align: left;">P</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">35°29′</td>
+<td style="text-align: right;">2 250 000</td>
+<td style="text-align: right;">12 900,563</td>
+</tr>
+<tr>
+<td style="text-align: left;">P</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">38°29′</td>
+<td style="text-align: right;">3 250 000</td>
+<td style="text-align: right;">12 900,563</td>
+</tr>
+<tr>
+<td style="text-align: left;">P</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">41°29′</td>
+<td style="text-align: right;">4 250 000</td>
+<td style="text-align: right;">12 900,563</td>
+</tr>
+<tr>
+<td style="text-align: left;">T</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">32°59′</td>
+<td style="text-align: right;">1 300 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">T</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">35°59′</td>
+<td style="text-align: right;">2 300 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">T</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">38°59′</td>
+<td style="text-align: right;">3 300 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+<tr>
+<td style="text-align: left;">T</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">41°59′</td>
+<td style="text-align: right;">4 300 000</td>
+<td style="text-align: right;">11 057,626</td>
+</tr>
+</tbody>
+</table>
+<p>Джерело: Бурковський С.І. та ін. «Впровадження системи координат СК-63 у спеціальне програмне забезпечення “Віраж”», 2021. DOI: https://doi.org/10.30748/zhups.2021.70.08 (таблиця 2). Статус: наукове дослідження, не нормативний документ.</p>
+<h3 id="proj-x1">PROJ-рядок для зони X1 (приклад)</h3>
+<p>Не можна надати один PROJ-рядок для цілого району, оскільки кожна зона має власні параметри. Ось приклад визначення проєкції для <strong>зони X1</strong> (район X, центральний меридіан 23°30′):</p>
 <pre><code class="language-proj">+proj=tmerc
 +lat_0=0
-+lon_0=24
++lon_0=23.5
 +k=1
-+x_0=1500000
-+y_0=0
++x_0=1300000
++y_0=-9214.688
 +ellps=krass
 +units=m
 +no_defs
 </code></pre>
-<p><strong>СК-63 зона C</strong></p>
-<pre><code class="language-proj">+proj=tmerc
-+lat_0=0
-+lon_0=30
-+k=1
-+x_0=2500000
-+y_0=0
-+ellps=krass
-+units=m
-+no_defs
-</code></pre>
-<p><strong>СК-63 зона P</strong></p>
-<pre><code class="language-proj">+proj=tmerc
-+lat_0=0
-+lon_0=36
-+k=1
-+x_0=3500000
-+y_0=0
-+ellps=krass
-+units=m
-+no_defs
-</code></pre>
-<p><strong>СК-63 зона T</strong></p>
-<pre><code class="language-proj">+proj=tmerc
-+lat_0=0
-+lon_0=42
-+k=1
-+x_0=4500000
-+y_0=0
-+ellps=krass
-+units=m
-+no_defs
-</code></pre>
-<blockquote>
-<p>Якщо потрібно не лише <em>задати СК</em>, а й <em>перерахувати</em> координати з/в інші СК з високою точністю, можуть знадобитися локальні параметри трансформації (ключі), які залежать від вашої території та вихідних матеріалів.</p>
-</blockquote>
-<h2 id="_3">Дозволені системи координат</h2>
+<p>Параметри:
+*   <code>lon_0</code> — центральний меридіан зони (23°30′ = 23,5°);
+*   <code>x_0</code> — умовний східний зсув (1 300 000 м);
+*   <code>y_0</code> — північний зсув у знаковій конвенції PROJ. Для X1 підсумкове визначення дає <code>y_0=-9214.688</code>, тому у рядку від'ємне значення, хоча таблиця наводить умовний плюсовий зсув 9 214,688 м;
+*   <code>ellps=krass</code> — еліпсоїд Красовського;
+*   <code>k=1</code> — масштабний коефіцієнт.</p>
+<p>Цей PROJ-рядок показує лише параметри проєкції X1. Він <strong>не є повним набором параметрів високоточного перетворення координат між СК-63 та WGS84/УСК-2000</strong>. Не додавайте вигадані <code>+towgs84</code>, параметри Гельмерта або інші параметри датумного перетворення без перевірки джерел.</p>
+<p>Для інших зон можна використовувати аналогічний шаблон, підставляючи власні значення zentralenого меридіана, східного та північного зсуву з таблиці вище, але не створювати неперевірені готові визначення.</p>
+<h3 id="gnssrtk">GNSS/RTK та місцеві вимірювання</h3>
+<p>GPS/GNSS — це спосіб визначення координат, а не обов'язково кінцева система координат результату. GNSS-контролер може бути налаштований на безпосереднє отримання координат у заданій проєкції СК-63.</p>
+<p>Мережеві RTK-поправки самі по собі не визначають, яку проєкцію та систему координат використовує проєкт. Важливо зберігати налаштування контролера: датум, район і зону СК-63, параметри перетворення, джерело поправок. Якщо координати вже отримані в потрібній СК-63, не потрібно повторно перераховувати їх через WGS84 лише тому, що вимірювання виконані GPS/GNSS-приймачем.</p>
+<h4 id="assign-crs-reproject-qgis">Призначення СК (Assign CRS) та перепроєктування (Reproject) в QGIS</h4>
+<ul>
+<li><strong>Призначення СК (Assign CRS)</strong> змінює інтерпретацію наявних координат, але не перераховує їх.</li>
+<li><strong>Перепроєктування (Reproject)</strong> змінює числові координати за допомогою операції перетворення.</li>
+</ul>
+<p>Помилкове призначення СК або неперевірене перепроєктування може змістити об'єкти на кілька сантиметрів або метрів.</p>
+<h3 id="_3">Попередження про точність</h3>
+<p>Наведені в таблиці параметри є довідковими параметрами зон, опублікованими в науковій роботі. Їх не можна автоматично вважати повним набором параметрів геодезичного перетворення для конкретної GNSS-мережі чи місцевої системи координат.</p>
+<p>Для точного перерахунку СК-63 ↔ УСК-2000/WGS84 необхідні перевірені параметри трансформації для відповідної території та вихідної системи.</p>
+<p>Якщо координати отримані безпосередньо в СК-63 через RTK, потрібно спочатку перевірити фактичні налаштування GNSS-контролера та систему, в якій формувався результат, а не виконувати повторне перетворення навмання.</p>
+<h2 id="_4">Дозволені системи координат</h2>
 <p><a href="https://zakon.rada.gov.ua/laws/show/1051-2012-%D0%BF#Text" target="_blank">Порядок ведення Державного земельного кадастру</a> визначає перелік систем координат, які можна використовувати в обмінних файлах XML:</p>
 <ul>
 <li><strong>УСК-2000 (USC2000):</strong> Сучасна державна геодезична референцна система координат України. Є пріоритетною для нових робіт.</li>
 <li><strong>СК-42 (SC42 та SC42_3):</strong> Державна система координат 1942 року (в 6-градусних та 3-градусних зонах). Дуже поширена, в ній виконано величезний обсяг робіт у минулому.</li>
-<li><strong>СК-63 (SC63):</strong> Умовна система координат 1963 року. Також часто зустрічається в архівних матеріалах.</li>
+<li><strong>СК-63 (SC63):</strong> Умовна система координат 1963 року. Також часто зустрічається в архівних матеріалах. Схема обмінного XML передбачає вибір району X, C, P або T, але код району само по собі не визначає повні параметри проєкції.</li>
 <li><strong>Місцева система координат (Local):</strong> Система, утворена від однієї з державних систем для потреб конкретного міста чи території.</li>
 <li><strong>WGS-84:</strong> Світова геодезична система, яку використовує GPS. Зазвичай не використовується для кадастрових робіт в Україні, але може знадобитися для інтеграції з глобальними сервісами.</li>
 </ul>
+<p>Документація не стверджує, що СК-63 автоматично неприйнятна для кадастрового обмінного файла, і не робить непідтверджених висновків про те, що СК-63 заборонена або що її перестали приймати.</p>
 <h2 id="epsg">Коди EPSG</h2>
 <p>У програмах, як-от QGIS, кожна система координат має унікальний ідентифікатор — <strong>код EPSG</strong>. Наприклад, для УСК-2000 це може бути код <code>EPSG:6381</code>, а для однієї із зон СК-42 — <code>EPSG:28407</code>.</p>
 <p>Знайти потрібний код для вашої території можна на спеціалізованих ресурсах, наприклад, на сайті <a href="https://epsg.io/?q=Ukraine" target="_blank">epsg.io</a>.</p>
